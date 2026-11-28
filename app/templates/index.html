@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Objectes{% endblock %}
+{% block content %}
+<section class="summary">
+  <p class="total"><span class="vh">Total de la party: </span>{{ total_gp }} <abbr title="peces d'or">GP</abbr></p>
+  {% include "_coins.html" %}
+  <p class="meta">
+    Valor dels objectes {{ item_value }} GP
+    · pes dels objectes {{ item_weight }} lb
+    · pes de les monedes {{ coin_weight }} lb
+    · pes total {{ stash_weight }} lb
+  </p>
+  <p class="hint">50 monedes pesen 1 lb. 1 PP = 10 GP · 1 GP = 2 EP = 10 SP = 100 CP.</p>
+  <p class="actions">
+    <a class="button secondary" href="/monedes">Edita les monedes</a>
+    <a class="button secondary" href="/repartir">Reparteix</a>
+  </p>
+</section>
+
+<div class="section-head">
+  <h2>Objectes</h2>
+  <a class="button" href="/objectes/nou">Afegir</a>
+</div>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+{% if items %}
+<div class="stack-list">
+  {% for item in items %}
+  <article class="card{% if item.is_magic %} magic{% endif %}">
+    <header>
+      <h3>{{ item.name }}</h3>
+      <p class="qty">× {{ item.quantity }}</p>
+    </header>
+    {% if item.is_magic or item.requires_attunement %}
+    <p class="badges">
+      {% if item.is_magic %}<span class="badge magic">Màgic</span>{% endif %}
+      {% if item.requires_attunement %}<span class="badge attune">Sintonia</span>{% endif %}
+    </p>
+    {% endif %}
+    <p class="stats">
+      {% if item.many %}
+      {{ item.weight }} lb i {{ item.value }} GP cadascun
+      <span class="dot">·</span>
+      {{ item.line_weight }} lb i {{ item.line_value }} GP en total
+      {% else %}
+      {{ item.weight }} lb · {{ item.value }} GP
+      {% endif %}
+    </p>
+    {% if item.notes %}<p class="notes">{{ item.notes }}</p>{% endif %}
+    <form class="take" method="post" action="/objectes/{{ item.id }}/agafar">
+      <input type="hidden" name="actor" value="{{ actor }}">
+      <label>Quantitat
+        <input name="amount" type="number" min="1" max="{{ item.quantity }}" value="1" inputmode="numeric" required>
+      </label>
+      <button type="submit">Agafa</button>
+    </form>
+    <p class="row-actions">
+      <a href="/objectes/{{ item.id }}/editar">Edita</a>
+      <a class="danger" href="/objectes/{{ item.id }}/eliminar">Elimina</a>
+    </p>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">L'inventari és buit. Quan caigui botí, afegiu-lo aquí.</p>
+{% endif %}
+{% endblock %}

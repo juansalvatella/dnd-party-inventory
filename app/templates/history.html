@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Historial{% endblock %}
+{% block content %}
+<h2>Historial</h2>
+<p class="hint">Qui ha agafat què. El més nou primer.</p>
+{% if entries %}
+<ol class="log">
+  {% for entry in entries %}
+  <li>
+    <time datetime="{{ entry.iso }}">{{ entry.when }}</time>
+    <span class="actor">{{ entry.actor or "—" }}</span>
+    <p>{{ entry.summary }}</p>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">Encara no hi ha cap moviment.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Repartir{% endblock %}
+{% block content %}
+<h2>Repartir monedes</h2>
+<p class="total"><span class="vh">Total de la party: </span>{{ total_gp }} <abbr title="peces d'or">GP</abbr></p>
+{% include "_coins.html" %}
+<p class="hint">Converteix totes les monedes a coure, les parteix entre els jugadors i deixa el romanent aquí. Calcular no canvia res. Aplicar treu de l'inventari la part de cada jugador; el detall queda a l'historial, no en bosses separades.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if preview %}
+<section class="result" aria-live="polite">
+  <h3>Cada jugador rep {{ each_gp }} GP</h3>
+  <p>Romanent a l'inventari: {{ remainder_gp }} GP</p>
+  <p class="preview">{{ preview }}</p>
+</section>
+{% endif %}
+<form class="stack" method="post" action="/repartir" autocomplete="off">
+  <label>Jugadors
+    <input name="players" type="number" min="1" max="20" inputmode="numeric" required value="{{ players }}">
+  </label>
+  <label class="check">
+    <input type="checkbox" name="electrum" value="si"{% if electrum %} checked{% endif %}>
+    Inclou peces d'electrum
+  </label>
+  <label>Qui ho apunta
+    <input name="actor" maxlength="80" value="{{ actor }}" autocomplete="nickname">
+  </label>
+  <div class="button-row">
+    <button type="submit" name="action" value="calcula">Calcula</button>
+    <button type="submit" name="action" value="aplica" class="danger">Aplica el repartiment</button>
+  </div>
+</form>
+{% endblock %}

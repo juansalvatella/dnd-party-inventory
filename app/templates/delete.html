@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Eliminar {{ item.name }}{% endblock %}
+{% block content %}
+<h2>Treure {{ item.name }}?</h2>
+<p>× {{ item.quantity }} desapareixerà de l'inventari. L'historial en guardarà constància.</p>
+{% if item.notes %}<p class="notes">{{ item.notes }}</p>{% endif %}
+<form class="stack" method="post" action="/objectes/{{ item.id }}/eliminar">
+  <label>Qui ho apunta
+    <input name="actor" maxlength="80" value="{{ actor }}" autocomplete="nickname">
+  </label>
+  <button type="submit" class="danger">Elimina</button>
+  <a class="button secondary" href="/">Torna</a>
+</form>
+{% endblock %}
