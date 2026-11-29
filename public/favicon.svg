@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="15" fill="#e6c27a"/>
+  <circle cx="16" cy="16" r="11" fill="none" stroke="#2c241b" stroke-width="1.6"/>
+  <text x="16" y="20.5" text-anchor="middle" font-size="11" font-family="Georgia, serif" fill="#2c241b">GP</text>
+</svg>
