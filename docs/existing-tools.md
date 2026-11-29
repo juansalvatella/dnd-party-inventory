@@ -2,7 +2,7 @@
 
 Revisat el novembre de 2026.
 
-Aquesta taula vol una sola pàgina, en català, al NAS de casa: un inventari compartit, les monedes de la party i un historial de qui ha agafat què. Sense fitxes de personatge, sense comptes per jugador i sense un VTT en marxa. El codi d'aquest repositori és nou. No és un fork i no copia el codi de les eines de sota.
+Aquesta taula vol una sola pàgina en català: l'inventari compartit, les monedes de la party i un historial de qui ha agafat què. Sense fitxes de personatge, sense comptes per jugador i sense un VTT en marxa. El codi d'aquest repositori és nou. No és un fork i no copia el codi de les eines de sota.
 
 ## D&D Beyond — Party Inventory
 
@@ -29,4 +29,4 @@ Aquests mòduls viuen dins Foundry. Per consultar el botí al mòbil cal tenir e
 
 ## Per què el fem igualment
 
-Cap d'aquestes eines és una pàgina en català, oberta al mòbil a la taula, amb un sol contenidor Docker i la base de dades en un volum del NAS. Tampoc es queden en l'inventari compartit: o bé exigeixen les fitxes, o un VTT, o un compte per persona, o un gestor de campanya sencer. Aquí només hi ha el botí de la party, les cinc monedes, un repartiment entre N jugadors i l'historial.
+Cap d'aquestes eines és una pàgina en català, oberta al mòbil a la taula, sense fitxes ni un VTT. Tampoc es queden en l'inventari compartit: o bé exigeixen les fitxes, o un compte per persona, o un gestor de campanya sencer. Aquí només hi ha el botí de la party, les cinc monedes, un repartiment entre N jugadors i l'historial, publicat com a pàgina estàtica amb les dades compartides a Supabase.
